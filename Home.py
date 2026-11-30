@@ -215,8 +215,8 @@ if token and "id_token" in token:
             st.switch_page("pages/1_Agreement.py")
     elif str(member_data.get("role", "")).strip().lower() == "leader":
         # User is a Leader - show WWTW link
+        st.divider()
         st.markdown("#### Please make sure to register your team on the official Walking with the Wounded site.")
-        st.write("**Please only register your team once you have secured all 5 team members and collectively committed to achieving 100% of the recommended fundraising target.**")
 
         registration_code = None
         team_route = None
@@ -248,7 +248,7 @@ if token and "id_token" in token:
             registration_code = None
 
         if registration_code:
-            st.write("Team Leaders, please register your team on the official WWTW website using the button below.")
+            st.write("Team Leaders, please register your team once full on the official WWTW website using the button below.")
             st.write("After you have registered the team, tick the confirmation checkbox on this page.")
             st.write(f"Your team's registration code: {registration_code}")
         else:
