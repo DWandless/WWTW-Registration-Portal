@@ -176,14 +176,13 @@ if token and "id_token" in token:
     # ---- Intro Section ----
 
     st.markdown("""
-    Welcome to DXC Technology’s registration portal for the **Cumbrian Challenge**, Walking With The Wounded’s flagship fundraising event. Set in the stunning Lake District, teams take on one of three scenic routes to raise vital funds supporting veterans with mental health, employment and housing needs.
+    Welcome to DXC Technology’s registration portal for the **Cumbrian Challenge**, Walking With The Wounded’s flagship fundraising event. 
+    Set in the stunning Lake District, teams take on one of three scenic routes to raise vital funds supporting veterans with mental health, employment and housing needs.
 
     This year, **DXC Technology is sponsoring the event in partnership with Sunbelt**, with a limited number of team places available.
 
     **Before registering, please ensure all 5 team members are confirmed and your team is committed to raising 100% of the recommended fundraising target.**
     """)
-
-    st.write("") # spacing
 
     # Check if user is registered in Supabase
     client = get_authenticated_supabase()
