@@ -177,11 +177,16 @@ if token and "id_token" in token:
     st.markdown("""
     ### Join DXC Technology in Supporting Walking With The Wounded
 
-    Welcome to DXC Technology’s official registration portal for the **Cumbrian Challenge**, the flagship fundraising event by Walking With The Wounded.  
-    This inspiring challenge takes place in the stunning Lake District, where teams of 3–5 tackle one of three scenic routes to raise vital funds for veterans in need of mental health support, employment opportunities, and housing stability.
+    Welcome to DXC Technology’s official registration portal for the Cumbrian Challenge,
+    the flagship fundraising event organised by Walking With The Wounded.
 
-    By signing up through DXC, you’re helping transform lives and make a real difference.  
-    **Thank you for being part of this incredible cause!**
+    Set in the stunning Lake District, this inspiring challenge brings teams together to tackle one of three scenic routes,
+    raising vital funds to support veterans with their mental health, employment and housing needs.
+
+    This year, unlike previous years, DXC will be sponsoring the event in partnership with Sunbelt,
+    with a limited number of team places available.
+
+    **Please only register your team once you have secured all 5 team members and collectively committed to achieving 100% of the recommended fundraising target.**
     """)
 
     st.write("") # spacing
@@ -211,6 +216,7 @@ if token and "id_token" in token:
     elif str(member_data.get("role", "")).strip().lower() == "leader":
         # User is a Leader - show WWTW link
         st.markdown("#### Please make sure to register your team on the official Walking with the Wounded site.")
+        st.write("**Please only register your team once you have secured all 5 team members and collectively committed to achieving 100% of the recommended fundraising target.**")
 
         registration_code = None
         team_route = None
