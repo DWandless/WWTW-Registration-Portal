@@ -64,6 +64,32 @@ def apply_header_font():
     )
 
 
+def apply_page_background():
+    # Translucent tint over the theme's own background colour, so it works in light and dark mode
+    st.markdown(
+        """
+        <style>
+        .stApp {
+            background-image: linear-gradient(
+                135deg,
+                rgba(99, 153, 240, 0.18) 0%,
+                rgba(99, 153, 240, 0.08) 45%,
+                rgba(245, 160, 90, 0.10) 70%,
+                rgba(245, 160, 90, 0.18) 100%
+            );
+            background-attachment: fixed;
+        }
+        [data-testid="stHeader"] {
+            background: transparent;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_logo(logo_link: str = "https://dxc.com/uk/en"):
     st.logo(
         Image.open(LOGO_PATH),
@@ -83,6 +109,7 @@ def init_page(page_title: str, layout: str = "wide", logo_link: str = "https://d
         layout=layout
     )
     apply_header_font()
+    apply_page_background()
     render_logo(logo_link=logo_link)
     st.title(page_title)
 
