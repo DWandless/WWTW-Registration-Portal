@@ -6,7 +6,7 @@ from uuid import uuid4
 from authlib.integrations.requests_client import OAuth2Session
 import base64
 from pathlib import Path
-from helpers import hide_sidebar, remove_st_branding, apply_header_font, render_logo, verify_microsoft_id_token, get_authenticated_supabase
+from helpers import hide_sidebar, remove_st_branding, apply_header_font, apply_page_background, render_logo, verify_microsoft_id_token, get_authenticated_supabase
 
 # ---------------------------------------------
 # Icon loading
@@ -141,6 +141,7 @@ if token and "id_token" in token:
     st.session_state["user_email"] = user_email
 
     st.set_page_config(page_title="Home", page_icon= ICON_PATH, layout="wide")
+    apply_page_background()
 
     # ---- Session bootstrap ----
     st.session_state.setdefault("SessionID", str(uuid4()))
