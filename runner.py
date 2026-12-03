@@ -30,14 +30,14 @@ def main():
         try:
             # Look for the wake-up button
             button = wait.until(
-                EC.element_to_be_clickable((By.XPATH, "//button[contains(text(),'Yes, get this app back up')]"))
+                EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Yes, get this app back up')]"))
             )
             print("Wake-up button found. Clicking...")
             button.click()
 
             # After clicking, check if it disappears
             try:
-                wait.until(EC.invisibility_of_element_located((By.XPATH, "//button[contains(text(),'Yes, get this app back up')]")))
+                wait.until(EC.invisibility_of_element_located((By.XPATH, "//button[contains(., 'Yes, get this app back up')]")))
                 print("Button clicked and disappeared ✅ (app should be waking up)")
             except TimeoutException:
                 print("Button was clicked but did NOT disappear ❌ (possible failure)")
