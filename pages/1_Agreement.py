@@ -11,12 +11,11 @@ from helpers import (
 
 st.session_state.setdefault("SessionID", str(uuid4()))
 
-init_page("Agreement")
+init_page("Step 1: Agreement")
 remove_st_branding()
 hide_sidebar()
 
 st.write("---")
-st.subheader("Participation & Volunteering Agreement")
 st.markdown("""
 To participate you must agree to:
 

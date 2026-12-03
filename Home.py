@@ -343,6 +343,10 @@ else:
             height: 0 !important;
         }}
 
+        [data-testid="stHeader"] {{
+            display: none;
+        }}
+
         .login-wrap {{
             min-height: 80vh;
             display: flex;

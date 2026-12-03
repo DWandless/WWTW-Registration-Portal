@@ -37,6 +37,10 @@ st.markdown(
             overflow: hidden;
         }}
 
+        [data-testid="stHeader"] {{
+            display: none;
+        }}
+
         .st-key-thanks_card {{
             position: fixed;
             top: 50%;
