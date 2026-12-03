@@ -90,6 +90,54 @@ def apply_page_background():
     )
 
 
+BUTTON_TARGETS = [
+    ("button", "stBaseButton-primary"),
+    ("button", "stBaseButton-secondary"),
+    ("button", "stBaseButton-primaryFormSubmit"),
+    ("button", "stBaseButton-secondaryFormSubmit"),
+    ("a", "stBaseLinkButton-primary"),
+    ("a", "stBaseLinkButton-secondary"),
+]
+
+
+def apply_button_style():
+    # Main action buttons only; Streamlit's toolbar/icon buttons use other data-testid kinds and are left alone
+    def sel(state=""):
+        return ", ".join(f'{tag}[data-testid="{testid}"]{state}' for tag, testid in BUTTON_TARGETS)
+
+    st.markdown(
+        f"""
+        <style>
+        {sel()}, {sel(":focus")}, {sel(":active")}, {sel(":visited")} {{
+            background-color: #6399F0 !important;
+            border: 1px solid #6399F0 !important;
+            color: #FFFFFF !important;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none !important;
+            box-shadow: 0 2px 6px rgba(99, 153, 240, 0.25);
+            transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }}
+        {sel(":hover:not(:disabled)")} {{
+            background-color: #4D86EE !important;
+            border-color: #4D86EE !important;
+            box-shadow: 0 4px 12px rgba(77, 134, 238, 0.35);
+            transform: translateY(-1px);
+        }}
+        {sel(":focus-visible")} {{
+            box-shadow: 0 0 0 0.2rem rgba(99, 153, 240, 0.35);
+        }}
+        {sel(":disabled")} {{
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none;
+        }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def render_logo(logo_link: str = "https://dxc.com/uk/en"):
     st.logo(
         Image.open(LOGO_PATH),
@@ -110,6 +158,7 @@ def init_page(page_title: str, layout: str = "wide", logo_link: str = "https://d
     )
     apply_header_font()
     apply_page_background()
+    apply_button_style()
     render_logo(logo_link=logo_link)
     st.title(page_title)
 

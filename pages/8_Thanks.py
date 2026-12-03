@@ -81,20 +81,22 @@ st.markdown(
         justify-content: center;
         width: 100%;
     }
-    .st-key-thanks_card button[data-testid^="stBaseButton"] {
+    .st-key-thanks_card button[data-testid^="stBaseButton"],
+    .st-key-thanks_card button[data-testid^="stBaseButton"]:focus,
+    .st-key-thanks_card button[data-testid^="stBaseButton"]:active {
         width: 100%;
         padding: 14px 18px;
-        background: rgba(255, 255, 255, 0.85);
-        color: black;
-        border: none;
+        background: #6399F0 !important;
+        color: white !important;
+        border: none !important;
         border-radius: 14px;
         font-weight: 600;
         font-size: 1.05rem;
         transition: all 0.25s ease;
     }
     .st-key-thanks_card button[data-testid^="stBaseButton"]:hover {
-        background: rgba(0, 123, 255, 1);
-        color: white;
+        background: #4D86EE !important;
+        color: white !important;
     }
     </style>
     """,

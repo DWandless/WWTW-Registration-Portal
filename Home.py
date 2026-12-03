@@ -6,7 +6,7 @@ from uuid import uuid4
 from authlib.integrations.requests_client import OAuth2Session
 import base64
 from pathlib import Path
-from helpers import hide_sidebar, remove_st_branding, apply_header_font, apply_page_background, render_logo, verify_microsoft_id_token, get_authenticated_supabase
+from helpers import hide_sidebar, remove_st_branding, apply_header_font, apply_page_background, apply_button_style, render_logo, verify_microsoft_id_token, get_authenticated_supabase
 
 # ---------------------------------------------
 # Icon loading
@@ -24,43 +24,7 @@ st.set_page_config(page_icon= ICON_PATH, layout="wide")
 remove_st_branding()
 hide_sidebar()
 apply_header_font()
-
-st.markdown(
-    """
-    <style>
-    div.stButton > button[data-testid="baseButton-primary"],
-    div.stButton > button[kind="primary"] {
-        background-color: #6399F0 !important;
-        color: white !important;
-        border: 1px solid #6399F0 !important;
-    }
-    div.stButton > button[data-testid="baseButton-primary"]:hover,
-    div.stButton > button[kind="primary"]:hover {
-        background-color: #4D86EE !important;
-        color: white !important;
-        border: 1px solid #4D86EE !important;
-    }
-    div.stButton > button[data-testid="baseButton-primary"]:focus,
-    div.stButton > button[kind="primary"]:focus {
-        box-shadow: 0 0 0 0.2rem rgba(99, 153, 240, 0.35) !important;
-    }
-
-    [data-testid="stLinkButton"] a[data-testid="baseLinkButton-primary"],
-    [data-testid="stLinkButton"] a[kind="primary"] {
-        background-color: #6399F0 !important;
-        color: white !important;
-        border: 1px solid #6399F0 !important;
-    }
-    [data-testid="stLinkButton"] a[data-testid="baseLinkButton-primary"]:hover,
-    [data-testid="stLinkButton"] a[kind="primary"]:hover {
-        background-color: #4D86EE !important;
-        color: white !important;
-        border: 1px solid #4D86EE !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+apply_button_style()
 
 # Azure Credentials
 azure = st.secrets["azure"]
@@ -419,10 +383,10 @@ else:
             width: 100%;
             text-align: center;
             padding: 14px 18px;
-            background: rgba(255, 255, 255, 0.85);
-            color: black;
+            background: #6399F0;
+            color: white !important;
             border-radius: 14px;
-            text-decoration: none;
+            text-decoration: none !important;
             font-weight: 600;
             font-size: 1.05rem;
             transition: all 0.25s ease;
@@ -431,14 +395,14 @@ else:
         .login-btn:visited,
         .login-btn:active,
         .login-btn:focus {{
-            color: black;
-            text-decoration: none;
+            color: white !important;
+            text-decoration: none !important;
         }}
 
         .login-btn:hover {{
-            background: rgba(0, 123, 255, 1);
-            color: white;
-            text-decoration: none;
+            background: #4D86EE;
+            color: white !important;
+            text-decoration: none !important;
             transform: scale(1.05);
         }}
         </style>
