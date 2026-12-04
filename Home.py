@@ -1,5 +1,6 @@
 
 import streamlit as st
+from streamlit.components.v1 import html as st_html
 import pandas as pd
 import os
 from uuid import uuid4
@@ -425,6 +426,29 @@ else:
         </div>
         """,
         unsafe_allow_html=True,
+    )
+
+    # Cloud's app frame can't navigate the tab, so follow the link from the same-origin outer page; otherwise it opens a new tab as before
+    st_html(
+        """
+        <script>
+        const doc = window.parent.document;
+        if (window.parent.__loginSameTab) doc.removeEventListener("click", window.parent.__loginSameTab, true);
+        window.parent.__loginSameTab = (e) => {
+            const link = e.target.closest("a.login-btn");
+            if (!link) return;
+            let topDoc;
+            try { topDoc = window.top.document; } catch (err) { return; }
+            e.preventDefault();
+            const a = topDoc.createElement("a");
+            a.href = link.href;
+            topDoc.body.appendChild(a);
+            a.click();
+        };
+        doc.addEventListener("click", window.parent.__loginSameTab, true);
+        </script>
+        """,
+        height=0,
     )
     
 
