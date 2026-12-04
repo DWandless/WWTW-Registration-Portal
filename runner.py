@@ -12,6 +12,23 @@ import os
 # Streamlit app URL from environment variable (or default)
 STREAMLIT_URL = os.environ.get("STREAMLIT_APP_URL", "https://wwtw-registration.streamlit.app/")
 
+WAKE_BUTTON = (By.XPATH, "//button[contains(., 'Yes, get this app back up')]")
+# Streamlit Cloud serves the running app inside this iframe; it only exists once the app is up
+APP_FRAME = (By.CSS_SELECTOR, "iframe[src*='/~/+/']")
+APP_ROOT = (By.CSS_SELECTOR, "[data-testid='stApp']")
+
+
+def page_text(driver):
+    text = driver.execute_script("return document.body ? document.body.innerText : ''") or ""
+    return " | ".join(line.strip() for line in text.splitlines() if line.strip())[:500]
+
+
+def wait_for_app(driver, timeout):
+    WebDriverWait(driver, timeout).until(EC.frame_to_be_available_and_switch_to_it(APP_FRAME))
+    WebDriverWait(driver, timeout).until(EC.presence_of_element_located(APP_ROOT))
+    driver.switch_to.default_content()
+
+
 def main():
     options = Options()
     options.add_argument('--headless=new')
@@ -26,26 +43,33 @@ def main():
         driver.get(STREAMLIT_URL)
         print(f"Opened {STREAMLIT_URL}")
 
-        wait = WebDriverWait(driver, 15)
         try:
-            # Look for the wake-up button
-            button = wait.until(
-                EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Yes, get this app back up')]"))
-            )
-            print("Wake-up button found. Clicking...")
-            button.click()
-
-            # After clicking, check if it disappears
-            try:
-                wait.until(EC.invisibility_of_element_located((By.XPATH, "//button[contains(., 'Yes, get this app back up')]")))
-                print("Button clicked and disappeared ✅ (app should be waking up)")
-            except TimeoutException:
-                print("Button was clicked but did NOT disappear ❌ (possible failure)")
-                exit(1)
-
+            found = WebDriverWait(driver, 60).until(EC.any_of(
+                EC.element_to_be_clickable(WAKE_BUTTON),
+                EC.presence_of_element_located(APP_FRAME),
+            ))
         except TimeoutException:
-            # No button at all → app is assumed to be awake
-            print("No wake-up button found. Assuming app is already awake ✅")
+            print("Neither the wake-up button nor the app appeared ❌")
+            print("Page text:", page_text(driver))
+            exit(1)
+
+        if found.tag_name == "button":
+            print("App is asleep. Clicking wake-up button...")
+            found.click()
+            try:
+                wait_for_app(driver, 300)
+                print("App woke up and loaded ✅")
+            except TimeoutException:
+                print("Clicked wake-up button but the app did not load within 5 minutes ❌")
+                print("Page text:", page_text(driver))
+                exit(1)
+        else:
+            try:
+                wait_for_app(driver, 60)
+                print("App is already awake and loaded ✅")
+            except TimeoutException:
+                print("App frame appeared but the app did not load ❌")
+                exit(1)
 
     except Exception as e:
         print(f"Unexpected error: {e}")

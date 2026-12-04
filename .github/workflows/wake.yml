@@ -2,7 +2,7 @@ name: Wake Streamlit App
 
 on:
   schedule:
-    - cron: "0 */4 * * *"   # every 4 hours
+    - cron: "17 */2 * * *"   # every 2 hours, off the hour; GitHub often delays or drops scheduled runs at :00
   workflow_dispatch:         # allow manual trigger
 
 jobs:
