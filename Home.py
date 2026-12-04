@@ -46,8 +46,6 @@ oauth = OAuth2Session(
     redirect_uri=REDIRECT_URI,
 )
 
-LOGOUT_URL = f"{AUTHORITY}/oauth2/logout?post_logout_redirect_uri={REDIRECT_URI}"
-
 # ---------------------------------------------
 # Handle Microsoft redirect
 # ---------------------------------------------
@@ -266,27 +264,9 @@ if token and "id_token" in token:
         st.markdown("#### Logout")
         st.write("Click below to securely log out of the portal.")
         if st.button("Logout", type="secondary"):
-            # 1) Clear app-side state & caches
             st.session_state.clear()
-            try:
-                st.cache_data.clear()
-                st.cache_resource.clear()
-            except Exception:
-                pass
-            # 2) Clear any query parameters that might re-trigger auth flow
-            try:
-                st.query_params.clear()
-            except Exception:
-                pass
-            # 3) Redirect the browser to Microsoft logout to end IdP session
-            st.markdown(
-                f"""
-                <script>
-                window.location.href = "{LOGOUT_URL}";
-                </script>
-                """,
-                unsafe_allow_html=True,
-            )
+            st.query_params.clear()
+            st.rerun()
 
 # ---------------------------------------------
 # Login button (not logged in)
